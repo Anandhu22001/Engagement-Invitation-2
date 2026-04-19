@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+    <title>Engagement Invitation | Ardra & Arjun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ivory: #faf5ed;
+            --rose-deep: #a66a6e;
+            --ink: #2a2420;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background: var(--ivory); 
+            color: var(--ink); 
+            font-family: 'Cormorant Garamond', serif; 
+            text-align: center;
+        }
+
+        .container { max-width: 500px; margin: 0 auto; padding: 80px 20px; }
+        
+        .eng-tag {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.5em;
+            font-size: 12px;
+            color: var(--rose-deep);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .parents { font-size: 20px; font-style: italic; margin-bottom: 5px; }
+        .house { font-size: 13px; color: #777; margin-bottom: 40px; letter-spacing: 1px; }
+
+        .names { font-family: 'Italiana', serif; font-size: clamp(50px, 12vw, 65px); line-height: 1; }
+        .amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; color: var(--rose-deep); display: block; margin: 10px 0; }
+
+        .invite-text { 
+            font-style: italic; 
+            font-size: 19px; 
+            margin: 30px 0;
+            line-height: 1.4;
+        }
+
+        .details-card {
+            background: white;
+            border: 1px solid rgba(166,106,110,0.2);
+            padding: 30px 20px;
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .date { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 0.2em; color: var(--rose-deep); font-weight: 600; }
+        .venue { font-size: 18px; margin-top: 15px; line-height: 1.6; }
+
+        .btn {
+            display: inline-block; margin-top: 35px; padding: 15px 35px;
+            background: var(--ink); color: white; text-decoration: none;
+            font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em;
+        }
+
+        .music-btn {
+            position: fixed; bottom: 20px; right: 20px; width: 45px; height: 45px;
+            background: var(--rose-deep); border-radius: 50%; border: none; 
+            color: white; cursor: pointer; z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="eng-tag">ENGAGEMENT INVITATION</span>
+        
+        <p class="parents">With the blessings of our family</p>
+        <p class="house">PUNNALIPARAMBIL HOUSE</p>
+
+        <h1 class="names">Dr Ardra <span class="amp">&</span> Arjun</h1>
+        
+        <p class="invite-text">
+            We happily invite you to share in the joy of our engagement ceremony.
+        </p>
+
+        <div class="details-card">
+            <p class="date">MONDAY | 11 MAY 2026</p>
+            <p class="venue">
+                <strong>Vallabhapuram Sreekrishna Temple Auditorium</strong><br>
+                Parambussery, Angamaly
+            </p>
+        </div>
+
+        <a href="https://maps.app.goo.gl/umZy13hCbW9TY4bN8" target="_blank" class="btn">VIEW VENUE LOCATION</a>
+        
+        <p style="margin-top: 50px; font-family: 'Cinzel', serif; font-size: 10px; opacity: 0.4;">#ARDRAWEDSARJUN</p>
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic(event)" id="mBtn">🎵</button>
+    
+    <audio id="myAudio" loop preload="auto">
+        <source src="assets/song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        var audio = document.getElementById("myAudio");
+        var btn = document.getElementById("mBtn");
+
+        function toggleMusic(e) {
+            if (e) e.stopPropagation(); // Prevents double-triggering
+            if (audio.paused) { 
+                audio.play().catch(function(error) {
+                    console.log("Play failed:", error);
+                }); 
+                btn.innerHTML = "⏸"; 
+            } else { 
+                audio.pause(); 
+                btn.innerHTML = "🎵"; 
+            }
+        }
+
+        // IMPORTANT: The browser needs a real user interaction to play audio.
+        // This will try to play as soon as the user clicks ANYWHERE on the screen.
+        document.addEventListener('click', function() { 
+            if (audio.paused) {
+                toggleMusic();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
